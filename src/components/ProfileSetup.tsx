@@ -19,12 +19,12 @@ interface ProfileSetupProps {
 }
 
 export default function ProfileSetup({ onComplete }: ProfileSetupProps) {
-  const [activeTab, setActiveTab] = useState<'login' | 'register' | 'forgot'>(() => {
+  const [activeTab, setActiveTab] = useState<'welcome' | 'login' | 'register' | 'forgot'>(() => {
     try {
       const hasAccounts = localStorage.getItem('cura_accounts') || localStorage.getItem('cura_integrada_login');
-      return hasAccounts ? 'login' : 'register';
-    } catch (e) {
-      return 'register';
+      return hasAccounts ? 'login' : 'welcome';
+    } catch {
+      return 'welcome';
     }
   });
   
@@ -658,7 +658,7 @@ export default function ProfileSetup({ onComplete }: ProfileSetupProps) {
             </button>
 
           </form>
-        ) : (
+        ) : activeTab === 'forgot' ? (
           /* FORGOT PASSWORD FORM */
           <div className="space-y-4 animate-in fade-in slide-in-from-right-4 duration-300">
             <button
@@ -681,7 +681,7 @@ export default function ProfileSetup({ onComplete }: ProfileSetupProps) {
               <a href={ACCESS_SUPPORT_URL} target="_blank" rel="noopener noreferrer" data-access-support-link="true" className="inline-flex min-h-11 w-full items-center justify-center rounded-xl border border-[#C9C2B7] bg-[#E4E0D7] px-4 py-3 text-sm font-semibold text-[#302E2A] hover:bg-[#CFC8BC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A99B84]">Falar com o suporte no WhatsApp</a>
             </div>
           </div>
-        )}
+        ) : null}
       </div>
     </div>
   );
