@@ -68,7 +68,16 @@ try{
    };
    for(const b of record.actions){b.contrast=contrast(b.color,b.background);assert(b.contrast>=4.5,JSON.stringify(b));}
    await clickText(page,'Escolher');await capture('checkout');
-   assert.equal(await page.$$eval('#checkout-planos [data-universal-core-benefit]',es=>es.length),1);
+   assert.equal(await page.$('#plan-benefit-choice'), null, 'Acesso avulso não inclui escolha de benefício adicional');
+   const semestral = await page.evaluateHandle(() => [...document.querySelectorAll('#plans-modal article')]
+    .find(card => card.querySelector('h4')?.textContent.trim() === 'Plano Semestral')
+    ?.querySelector('button.plan-primary-action'));
+   const semestralButton = semestral.asElement();
+   assert(semestralButton, 'Cartão Semestral disponível');
+   await semestralButton.click();
+   await page.waitForSelector('#plan-benefit-choice');
+   assert.deepEqual(await page.$$eval('#plan-benefit-choice [data-benefit-choice]', es => es.map(e => e.dataset.benefitChoice)), ['astral_map', 'numerology']);
+   assert.equal(await page.$$eval('#plan-benefit-choice [aria-pressed="true"]', es => es.length), 0, 'Escolha deve ser explícita');
    assert(contrast(record.cycle.color,record.cycle.background)>=4.5,'Personal year must remain legible');
    profile.numerologyPurchased=true;profile.astralMapPurchased=true;
    await page.reload({waitUntil:'domcontentloaded'});await selectLayout(page,layout);
