@@ -121,3 +121,40 @@
   filter:brightness(1.035);
   box-shadow:0 14px 28px rgba(112,91,58,.15),inset 0 1px 0 rgba(255,255,255,.65)!important;
 }
+
+:root[data-layout="essencia-luminosa"] #cura-main-layout {
+  background: var(--layout-canvas) !important;
+}
+:root[data-layout="essencia-luminosa"] #cura-main-layout::before {
+  display: none;
+}
+:root[data-layout="essencia-luminosa"] #cura-main-layout :is(.reference-layout.ns-welcome, .ns-home-scene, .ns-page-heading) {
+  background: var(--layout-canvas) !important;
+}
+:root[data-layout="essencia-luminosa"] #cura-main-layout .reference-layout .ns-welcome-content :is(h1, p) {
+  color: var(--layout-text) !important;
+  text-shadow: none;
+}
+:root[data-layout="essencia-luminosa"] #cura-main-layout .reference-layout .ns-audio-wave {
+  display: none;
+}
+:root[data-layout="essencia-luminosa"] #cura-main-layout .reference-layout :is(.ns-welcome-play, .ns-welcome-content .ns-gold, .ns-row-icon, .ref-home-shortcuts button),
+:root[data-layout="essencia-luminosa"] .ep-home .ep-progress-card .ep-subcard,
+:root[data-layout="essencia-luminosa"] #journey-choices > button > span > span:first-child,
+:root[data-layout="essencia-luminosa"] .ep-welcome-audio.ep-home-hero button {
+  background: var(--layout-canvas-alt) !important;
+  color: var(--layout-text) !important;
+  border-color: var(--layout-border-card) !important;
+  box-shadow: none !important;
+}
+:root[data-layout="essencia-luminosa"] .ep-welcome-audio.ep-home-hero {
+  min-height: 0;
+  background: var(--layout-card) !important;
+}
+:root[data-layout="essencia-luminosa"] .ep-welcome-audio.ep-home-hero :is(h1, p, span) {
+  color: var(--layout-text) !important;
+  text-shadow: none !important;
+}
+:root[data-layout="essencia-luminosa"] #cura-main-layout .reference-layout.ns-welcome .ns-signature {
+  color: var(--layout-text-secondary) !important;
+}
