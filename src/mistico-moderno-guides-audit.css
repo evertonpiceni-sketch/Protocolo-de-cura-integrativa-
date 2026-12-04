@@ -79,3 +79,37 @@
 :root[data-layout="mistico-moderno"] #anamnesis-recommended-treatment span[class*="text-emerald-700"] {
   color: #9ED9BE !important;
 }
+
+/* Map of the Moment: replace legacy surface colors while keeping chakra swatches. */
+:root[data-layout="mistico-moderno"] #anamnesis-modal :is(.ep-anamnesis-frequency, .bg-amber-50) {
+  background: #1A2234 !important;
+  border-color: #63567E !important;
+}
+
+:root[data-layout="mistico-moderno"] #anamnesis-modal :is(.ep-anamnesis-frequency, #anamnesis-recommended-treatment) :is([class*="bg-emerald-"], [class*="from-emerald-"]) {
+  background: #27253D !important;
+  border-color: #63567E !important;
+}
+
+:root[data-layout="mistico-moderno"] #anamnesis-modal :is(.ep-anamnesis-frequency, #anamnesis-recommended-treatment) [class*="text-emerald-"] {
+  color: #DCD0F1 !important;
+}
+
+:root[data-layout="mistico-moderno"] #anamnesis-modal .bg-amber-50 [class*="text-amber-"] {
+  color: #E5CA94 !important;
+}
+
+:root[data-layout="mistico-moderno"] #anamnesis-modal button:is([class*="bg-emerald-600"], [class*="from-emerald-600"], [class*="from-amber-500"], [class*="bg-amber-500 "]) {
+  background: #50416C !important;
+  color: #F5F0E6 !important;
+  border-color: #8874A6 !important;
+  box-shadow: none !important;
+}
+
+:root[data-layout="mistico-moderno"] #anamnesis-modal button:is([class*="bg-emerald-600"], [class*="from-emerald-600"], [class*="from-amber-500"], [class*="bg-amber-500 "]):hover:not(:disabled) {
+  background: #635181 !important;
+}
+
+:root[data-layout="mistico-moderno"] #anamnesis-modal .ep-anamnesis-progress-fill {
+  background: linear-gradient(90deg, #7662AA, #AF9BD8) !important;
+}
