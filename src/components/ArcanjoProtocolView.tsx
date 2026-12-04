@@ -82,7 +82,7 @@ export default function ArcanjoProtocolView({ userProfile, onClose, onLogout, in
       stopProtocolFrequency();
       return;
     }
-    audioEngine.startSynth(`${config.freq}hz`);
+    audioEngine.startBG(`${config.freq}hz`, 'arcanjo');
     setIsProtocolFrequencyActive(true);
   };
   const prepareFrequencyForNarration = () => {

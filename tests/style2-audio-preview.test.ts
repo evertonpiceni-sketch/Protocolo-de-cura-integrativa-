@@ -73,7 +73,7 @@ test('o Arcanjo suspende Solfeggio durante narração neural e respeita o áudio
   assert.ok(arcanjo.includes('resetPlayback(requiresNeuralVoice);'));
   assert.ok(arcanjo.includes('if (requiresNeuralVoice) playProtocolFrequency();'));
   assert.ok(arcanjo.includes('if (requiresNeuralVoice) stopProtocolFrequency();\n    audioEngine.resumeSpeech();\n    if (!requiresNeuralVoice) {\n      if (!isMisticoModerno) playProtocolFrequency();\n      setIsPlaying(true);\n    }'), 'A frequência deve ser suspensa antes de retomar a narração neural.');
-  assert.equal((arcanjo.match(/audioEngine\.startSynth\(/g) ?? []).length, 1, 'A frequência diária deve ser iniciada somente pelo helper que respeita audioEnabled.');
+  assert.equal((arcanjo.match(/audioEngine\.startBG\(\x60\x24\{config\.freq\}hz\x60, 'arcanjo'\)/g) ?? []).length, 1, 'A frequência diária deve ser iniciada somente pelo helper que respeita audioEnabled.');
 });
 
 
