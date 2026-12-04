@@ -1,4 +1,4 @@
-import reintegrationVoiceHandler from './api/reintegration-tts';
+import reintegrationVoiceHandler from './api/reintegration-tts.js';
 import dotenv from "dotenv";
 dotenv.config({ override: true });
 import express from "express";
