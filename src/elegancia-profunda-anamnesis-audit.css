@@ -74,6 +74,29 @@
   border-color:rgba(212,175,55,.38)!important;
   color:var(--layout-gold-light)!important;
 }
+
+:root[data-layout="elegancia-profunda"] #anamnesis-recommended-treatment,
+:root[data-layout="elegancia-profunda"] #anamnesis-recommended-treatment .ep-assessment-reiki {
+  background:var(--layout-canvas)!important;
+  border-color:var(--ref-line)!important;
+}
+:root[data-layout="elegancia-profunda"] #anamnesis-recommended-treatment :is([class~="bg-white/65"],[class~="bg-[#FBF8F2]/85"]) {
+  background:var(--layout-canvas-alt)!important;
+}
+:root[data-layout="elegancia-profunda"] #anamnesis-recommended-treatment :is([class*="text-amber-"],[class*="text-[#B88736]"],[class*="text-[#8F631E]"]) {
+  color:#E4CDA2!important;
+}
+:root[data-layout="elegancia-profunda"] #anamnesis-recommended-treatment :is([class*="bg-amber-500/"],[class*="bg-[#B88736]/"]) {
+  background:color-mix(in srgb,var(--ref-gold) 14%,var(--layout-canvas-alt))!important;
+  border-color:var(--ref-line)!important;
+}
+:root[data-layout="elegancia-profunda"] #anamnesis-recommended-treatment [class*="text-emerald-"] {
+  color:#C0D8C8!important;
+}
+:root[data-layout="elegancia-profunda"] #anamnesis-recommended-treatment [class*="bg-emerald-500/"] {
+  background:#234236!important;
+  border-color:#507261!important;
+}
 @media(max-width:640px){
   :root[data-layout="elegancia-profunda"] #anamnesis-modal .ep-anamnesis-shell{border-radius:1.25rem!important}
 }
