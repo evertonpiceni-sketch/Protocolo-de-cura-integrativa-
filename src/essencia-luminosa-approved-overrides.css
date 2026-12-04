@@ -158,3 +158,38 @@
 :root[data-layout="essencia-luminosa"] #cura-main-layout .reference-layout.ns-welcome .ns-signature {
   color: var(--layout-text-secondary) !important;
 }
+
+:root[data-layout="essencia-luminosa"] {
+  --essencia-sage-wash: color-mix(in srgb, var(--layout-accent) 34%, var(--layout-canvas));
+  --essencia-champagne-wash: color-mix(in srgb, var(--layout-gold-light) 32%, var(--layout-canvas));
+}
+:root[data-layout="essencia-luminosa"] #cura-main-layout,
+:root[data-layout="essencia-luminosa"] #cura-main-layout .reference-layout.ns-welcome,
+:root[data-layout="essencia-luminosa"] #cura-main-layout .reference-layout .ns-home-scene {
+  background: linear-gradient(145deg, var(--essencia-sage-wash), var(--layout-canvas-alt) 58%, var(--essencia-champagne-wash)) !important;
+}
+:root[data-layout="essencia-luminosa"] #cura-main-layout .reference-layout[data-ns-screen="home"] {
+  background: var(--layout-canvas-alt) !important;
+}
+:root[data-layout="essencia-luminosa"] #cura-main-layout .reference-layout .ns-welcome-content .ns-gold,
+:root[data-layout="essencia-luminosa"] .ep-welcome-audio.ep-home-hero .ep-gold-button {
+  background: var(--essencia-champagne-wash) !important;
+}
+:root[data-layout="essencia-luminosa"] #cura-main-layout .reference-layout .ref-home-shortcuts button,
+:root[data-layout="essencia-luminosa"] .ep-home .ep-progress-card .ep-subcard {
+  background: var(--essencia-sage-wash) !important;
+}
+:root[data-layout="essencia-luminosa"] .ep-home-hero :is(h1, h2, h3, p, small, strong, span) {
+  color: var(--layout-text) !important;
+  text-shadow: none !important;
+}
+:root[data-layout="essencia-luminosa"] :is(#header-profile-avatar, .ep-brand-signature-wrap) {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+:root[data-layout="essencia-luminosa"] :is(img.ep-brand-signature, img.ns-welcome-brand) {
+  mix-blend-mode: multiply;
+  mask-image: radial-gradient(ellipse 52% 53% at 50% 46%, #000 62%, transparent 100%);
+  border-radius: 0;
+}
