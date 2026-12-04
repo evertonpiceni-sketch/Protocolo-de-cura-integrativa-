@@ -59,3 +59,13 @@
   outline:none!important;
   box-shadow:0 0 0 2px rgba(212,175,55,.34)!important;
 }
+
+:root[data-layout="mistico-moderno"] #anamnesis-recommended-treatment {
+  background: #101827 !important;
+}
+:root[data-layout="mistico-moderno"] #anamnesis-recommended-treatment .ep-assessment-reiki {
+  background: #141F30 !important;
+}
+:root[data-layout="mistico-moderno"] #anamnesis-recommended-treatment span[class*="text-emerald-700"] {
+  color: #9ED9BE !important;
+}

@@ -25,13 +25,10 @@ const isArcanjoViewMounted = () => {
 const arcanjoOwnsAudio = () => arcanjoOpening || isArcanjoViewMounted();
 
 const originalStartBG = audioEngine.startBG.bind(audioEngine);
-audioEngine.startBG = ((type: Parameters<typeof audioEngine.startBG>[0]) => {
-  if (arcanjoOwnsAudio()) {
-    audioEngine.stopBG();
-    return;
-  }
-  return originalStartBG(type);
-}) as typeof audioEngine.startBG;
+audioEngine.startBG = (type, owner) => {
+  if (arcanjoOwnsAudio() && owner !== 'arcanjo') return;
+  return originalStartBG(type, owner);
+};
 
 const releaseOpeningGuard = () => {
   arcanjoOpening = false;
@@ -52,23 +49,28 @@ if (typeof window !== 'undefined') {
     if (openingGuardTimer !== null) window.clearTimeout(openingGuardTimer);
     openingGuardTimer = window.setTimeout(() => {
       releaseOpeningGuard();
-      if (isArcanjoViewMounted()) audioEngine.stopBG();
+      syncMountedOwner();
     }, ARCANJO_OPENING_GUARD_MS);
   });
 }
 
+let wasMounted = false;
+const syncMountedOwner = () => {
+  const mounted = isArcanjoViewMounted();
+  if (mounted && !wasMounted) {
+    releaseOpeningGuard();
+    audioEngine.stopBG();
+  }
+  wasMounted = mounted;
+};
+
 if (typeof document !== 'undefined' && typeof MutationObserver !== 'undefined') {
-  const observer = new MutationObserver(() => {
-    if (isArcanjoViewMounted()) {
-      releaseOpeningGuard();
-      audioEngine.stopBG();
-    }
-  });
+  const observer = new MutationObserver(syncMountedOwner);
 
   const startObserving = () => {
     if (!document.body) return;
     observer.observe(document.body, { childList: true, subtree: true });
-    if (isArcanjoViewMounted()) audioEngine.stopBG();
+    syncMountedOwner();
   };
 
   if (document.body) startObserving();

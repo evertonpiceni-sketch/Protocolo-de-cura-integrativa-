@@ -703,7 +703,7 @@ class CalmingAudioEngine {
     }
   }
 
-  public startBG(type: '396hz' | '528hz' | '432hz' | '639hz' | '741hz' | '852hz' | '963hz' | '417hz' | 'waves' | 'florestazen' | 'chuvaserena' | 'none') {
+  public startBG(type: '396hz' | '528hz' | '432hz' | '639hz' | '741hz' | '852hz' | '963hz' | '417hz' | 'waves' | 'florestazen' | 'chuvaserena' | 'none', _owner?: 'arcanjo') {
     this.initCtx();
     
     if (this.synthType === type) {

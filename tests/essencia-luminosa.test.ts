@@ -4,14 +4,13 @@ import test from 'node:test';
 import { shouldBlockTrackDuringNeuralVoicePreview, shouldPlayProtocolSessionBackground } from '../src/lib/protocolSessionAudioPolicy';
 import { isNeuralVoicePreviewActive, setNeuralVoicePreviewActive } from '../src/lib/neuralVoicePreviewState';
 
-test('Estilo 3 usa a prancha oficial no card de prévia do seletor', () => {
+test('Cada estilo tem uma captura WebP do acolhimento para o seletor', () => {
   const modal = fs.readFileSync('src/components/LayoutChoiceModal.tsx', 'utf8');
-  const boardPath = 'public/brand/essencia-luminosa/prancha-oficial.webp';
-  assert.ok(modal.includes('src="/brand/essencia-luminosa/prancha-oficial.webp"'));
-  assert.ok(modal.includes('A prévia do Estilo 3 usa a prancha oficial'));
-  assert.ok(!modal.includes('A prévia do Estilo 2 usa a prancha oficial'));
-  assert.ok(fs.existsSync(boardPath));
-  assert.ok(fs.statSync(boardPath).size > 10000, 'a prévia deve conter a prancha visual, não um placeholder vazio');
+  assert.ok(modal.includes('/previa-acolhimento.webp'));
+  for (const id of ['natural-sereno', 'elegancia-profunda', 'essencia-luminosa', 'mistico-moderno']) {
+    const preview = fs.readFileSync(`public/brand/${id}/previa-acolhimento.webp`);
+    assert.equal(preview.toString('ascii', 8, 12), 'WEBP');
+  }
 });
 
 test('uma preferência inválida não cai automaticamente no Natural Sereno', () => {
@@ -301,13 +300,6 @@ test('a Prática Individual não mantém gradientes verde-escuro ou índigo no E
   assert.ok(modal.includes('to-slate-900'));
   assert.ok(css.includes(':root[data-layout="essencia-luminosa"] #specific-treatment-modal [class*="from-indigo-950/40"]'));
   assert.ok(css.includes(':root[data-layout="essencia-luminosa"] #specific-treatment-modal [class*="from-emerald-950/80"]'));
-});
-
-
-test('a prévia do Estilo 3 usa o WebP versionado da prancha oficial', () => {
-  const modal = fs.readFileSync('src/components/LayoutChoiceModal.tsx', 'utf8');
-  assert.ok(modal.includes('/brand/essencia-luminosa/prancha-oficial.webp'));
-  assert.ok(!modal.includes('/brand/essencia-luminosa/prancha-oficial.png'));
 });
 
 

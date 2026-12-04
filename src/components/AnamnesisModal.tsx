@@ -805,7 +805,7 @@ export default function AnamnesisModal({
 
                 {/* Prescribed Reiki Modalities */}
                 {recommendation.prescribedReikis && recommendation.prescribedReikis.length > 0 && (
-                  <div className="space-y-3 bg-gradient-to-br from-white via-[#FBF8F2] to-[#F3EBDD] p-4 rounded-2xl border border-[#B88736]/30 shadow-lg">
+                  <div className="ep-assessment-reiki space-y-3 bg-gradient-to-br from-white via-[#FBF8F2] to-[#F3EBDD] p-4 rounded-2xl border border-[#B88736]/30 shadow-lg">
                     <div className="flex items-center justify-between border-b border-[#B88736]/20 pb-2">
                       <div className="flex items-center gap-2">
                         <div className="p-1.5 rounded-lg bg-[#B88736]/20 text-[#B88736] border border-[#B88736]/30">

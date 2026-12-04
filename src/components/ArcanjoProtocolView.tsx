@@ -60,6 +60,7 @@ export default function ArcanjoProtocolView({ userProfile, onClose, onLogout, in
   const [isProtocolFrequencyActive, setIsProtocolFrequencyActive] = useState(false);
   const isEleganciaProfunda = typeof document !== 'undefined' && document.documentElement.dataset.layout === 'elegancia-profunda';
   const isEssenciaLuminosa = typeof document !== 'undefined' && document.documentElement.dataset.layout === 'essencia-luminosa';
+  const isMisticoModerno = typeof document !== 'undefined' && document.documentElement.dataset.layout === 'mistico-moderno';
   const [hasStarted, setHasStarted] = useState(false);
   const [elapsed, setElapsed] = useState(0);
   const [duration, setDuration] = useState(0);
@@ -86,7 +87,7 @@ export default function ArcanjoProtocolView({ userProfile, onClose, onLogout, in
   };
   const prepareFrequencyForNarration = () => {
     if (requiresNeuralVoice) stopProtocolFrequency();
-    else playProtocolFrequency();
+    else if (!isMisticoModerno) playProtocolFrequency();
   };
   const hasKnownDuration = Number.isFinite(duration) && duration > 0;
   const progressPercent = hasKnownDuration ? Math.min(100, Math.max(0, elapsed / duration * 100)) : null;
@@ -121,6 +122,15 @@ export default function ArcanjoProtocolView({ userProfile, onClose, onLogout, in
       fallbackTimerRef.current = null;
     };
   }, [isPlaying, hasKnownDuration, hasStarted]);
+
+  const practiceMusic = userProfile.bgMusicType;
+  useEffect(() => {
+    if (!isMisticoModerno || !isPlaying || userProfile.audioEnabled === false || practiceMusic === 'none') return;
+    // The existing ambient presets contain quiet music. Replace a tonal
+    // Solfeggio selection with that music only for this narrated practice.
+    audioEngine.startBG(isSolfeggioFrequency(practiceMusic) ? 'waves' : practiceMusic, 'arcanjo');
+    return () => audioEngine.stopBG();
+  }, [isMisticoModerno, isPlaying, userProfile.audioEnabled, practiceMusic]);
 
   const formatTime = (seconds: number) => `${Math.floor(seconds / 60).toString().padStart(2,'0')}:${Math.floor(seconds % 60).toString().padStart(2,'0')}`;
 
@@ -281,7 +291,7 @@ export default function ArcanjoProtocolView({ userProfile, onClose, onLogout, in
     if (requiresNeuralVoice) stopProtocolFrequency();
     audioEngine.resumeSpeech();
     if (!requiresNeuralVoice) {
-      playProtocolFrequency();
+      if (!isMisticoModerno) playProtocolFrequency();
       setIsPlaying(true);
     }
   };
@@ -362,7 +372,7 @@ export default function ArcanjoProtocolView({ userProfile, onClose, onLogout, in
           </div>
 
           {voiceError && <p role="alert" className="ep-voice-error mt-4 rounded-xl px-4 py-3 text-xs">{isEssenciaLuminosa ? 'A narração neural está indisponível. A voz do dispositivo não será usada.' : 'Selecione uma voz neural válida em Ajustes de áudio. O Estilo 2 não usará a voz do dispositivo.'}</p>}
-          <div role="status" aria-live="polite" className="mt-4 flex items-center justify-center gap-2 text-center text-sm text-[#bad0c4]">
+          {!isMisticoModerno && <div role="status" aria-live="polite" className="mt-4 flex items-center justify-center gap-2 text-center text-sm text-[#bad0c4]">
             <Volume2 size={17}/>
             <span>
               {!userProfile.audioEnabled
@@ -385,29 +395,29 @@ export default function ArcanjoProtocolView({ userProfile, onClose, onLogout, in
                         ? `Pausado — Solfeggio ${config.freq} Hz interrompido`
                         : `Pronto — Solfeggio ${config.freq} Hz será reproduzido junto com a narração`}
             </span>
-          </div>
+          </div>}
         </div>
 
-        <div className="ep-forest-panel rounded-[1.75rem] p-5 sm:p-7">
+        {!isMisticoModerno && <div className="ep-forest-panel rounded-[1.75rem] p-5 sm:p-7">
           <div className="flex items-center gap-2 text-[#B88736]"><Leaf size={18}/><span className="text-xs uppercase tracking-[.2em]">Intenção do dia</span></div>
           <h2 className="mt-3 font-display text-3xl font-semibold" style={{color:config.corSecundaria}}>{config.nome}</h2>
           <p className="mt-2 text-base text-[#e9f1e9]">{config.subtitulo}</p>
           <p className="mt-4 border-t border-[#B88736]/20 pt-4 text-center font-display text-xl italic leading-8 text-[#f5e8bd]">{config.intencao}.</p>
-        </div>
+        </div>}
 
-        <div className="ep-forest-panel rounded-[1.75rem] p-5 sm:p-7">
+        {!isMisticoModerno && <div className="ep-forest-panel rounded-[1.75rem] p-5 sm:p-7">
           <div className="text-center">
             <p className="text-xs uppercase tracking-[.2em] text-[#B88736]">Roteiro aprovado reconectado</p>
             <p className="mt-2 text-sm text-[#e9f1e9]">Reiki São Miguel • Chama Violeta • Raio de Ouro e Verde de São Rafael</p>
           </div>
           <button onClick={()=>setShowRoteiro(!showRoteiro)} className="mt-5 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-[#B88736]/35 px-4 py-3 text-sm text-[#f0d989]"><BookOpen size={17}/>{showRoteiro?'Ocultar roteiro':'Ler roteiro completo'}</button>
           {showRoteiro&&<div className="mt-4 whitespace-pre-line rounded-2xl bg-black/20 p-5 text-base leading-7 text-[#e6eee8]">{approvedDisplayScript(config)}</div>}
-        </div>
+        </div>}
 
-        <div className="ep-forest-panel rounded-[1.75rem] p-5 sm:p-7">
+        {(!isMisticoModerno || !hasStarted) && <div className="ep-forest-panel rounded-[1.75rem] p-5 sm:p-7">
           <div className="mb-5 text-center"><h3 className="font-display text-2xl text-[#f5e8bd]">Seu progresso</h3><p className="mt-1 text-sm text-[#bad0c4]">Equilíbrio hoje, presença amanhã.</p></div>
           <div className="grid grid-cols-7 gap-2" aria-label="21 dias da Jornada Integrada">{INTEGRATED_REIKI_DAYS.map(({dia:day})=>{const dayConfig=DADOS_PROTOCOLO[day];const done=completedDays.includes(day);return <button key={day} onClick={()=>selectDay(day)} aria-current={diaAtual===day ? 'step' : undefined} aria-label={`Abrir dia ${day}, ${dayConfig.nome}`} className={`flex min-w-0 flex-col items-center gap-2 rounded-xl border px-1 py-3 ${diaAtual===day?'border-[#B88736] bg-[#e5c66f]/12':'border-[#B88736]/15 bg-black/10'}`}><span className="flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold" style={{background:done||diaAtual===day?dayConfig.cor:'#214536',color:'#fff'}}>{done?'✓':day}</span><span className="hidden text-[11px] text-[#c8d8cc] sm:block">{dayConfig.nome}</span></button>})}</div>
-        </div>
+        </div>}
 
         <button className="ep-gold-button flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl px-5 py-4 font-semibold" onClick={complete}><Heart size={18}/>Concluir o momento de hoje</button>
         <p className="px-4 text-center text-xs leading-5 text-[#5C6A60]">Prática espiritual e integrativa. Não substitui cuidados médicos, psicológicos ou outros tratamentos de saúde.</p>

@@ -39,7 +39,7 @@ if (!engine.__naturalSerenoAudioIntegrityPatch) {
     if (exactBackgroundType) solfeggioTone.setVolume(exactVolume());
   };
 
-  engine.startBG = (type: any) => {
+  engine.startBG = (type: any, owner?: 'arcanjo') => {
     const match = typeof type === 'string' ? type.match(SOLFEGGIO_PATTERN) : null;
     if (match) {
       if (isNeuralVoicePreviewActive()) {
@@ -57,7 +57,7 @@ if (!engine.__naturalSerenoAudioIntegrityPatch) {
 
     exactBackgroundType = null;
     solfeggioTone.stop();
-    return originalStartBG(type);
+    return originalStartBG(type, owner);
   };
 
   engine.stopBG = () => {

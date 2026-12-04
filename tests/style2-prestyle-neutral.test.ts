@@ -60,5 +60,5 @@ test('auth prestyle stays neutral until the user explicitly confirms a layout', 
   const modal = read('src/components/LayoutChoiceModal.tsx');
   assert.match(modal, /const \[selectedLayout, setSelectedLayout\] = useState<LayoutId \| null>\(null\)/);
   assert.match(modal, /disabled=\{!selectedLayout \|\| isSaving\}/);
-  assert.match(modal, /src="\/brand\/elegancia-profunda\/prancha-oficial\.svg"/);
+  assert.ok(modal.includes('/previa-acolhimento.webp'));
 });

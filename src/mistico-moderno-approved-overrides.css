@@ -149,3 +149,89 @@
   border-color:rgba(212,175,55,.30)!important;
   color:var(--text-primary)!important;
 }
+
+:root[data-layout="mistico-moderno"] .ep-home-result-heading {
+  height: auto;
+  padding: 1rem 1.25rem;
+  background: #141F30;
+}
+:root[data-layout="mistico-moderno"] .ep-home-result-heading > div {
+  display: none;
+}
+:root[data-layout="mistico-moderno"] .ep-home-result-heading > p {
+  position: static;
+  color: #D7BD7C !important;
+}
+
+:root[data-layout="mistico-moderno"] .ep-home .ep-progress-card .ep-subcard {
+  background: #141F30 !important;
+  border-color: #D7BD7C55 !important;
+}
+:root[data-layout="mistico-moderno"] #journey-choices > button > span > span:first-child {
+  background: #19253A !important;
+  color: #D7BD7C !important;
+  box-shadow: none !important;
+}
+:root[data-layout="mistico-moderno"] .ep-home-dock {
+  position: static;
+}
+
+/* A escolha do dia segue a paleta noturna. O player em reprodução tem seu próprio visual. */
+:root[data-layout="mistico-moderno"] .ep-reintegration-shell {
+  background: #0A0F18 !important;
+  color: var(--layout-text);
+}
+:root[data-layout="mistico-moderno"] .ep-reintegration-selection :is(.ep-reintegration-panel, .ep-reintegration-card, .ep-reintegration-details > div > div) {
+  background: #141F30 !important;
+  border-color: var(--layout-border-card);
+  color: var(--layout-text);
+}
+:root[data-layout="mistico-moderno"] .ep-reintegration-selection :is(.ep-reintegration-top-button, .ep-reintegration-nav-button, select) {
+  background: #0A0F18;
+  color: var(--layout-text);
+  border-color: var(--layout-border-card);
+}
+:root[data-layout="mistico-moderno"] .ep-reintegration-selection select {
+  color-scheme: dark;
+}
+:root[data-layout="mistico-moderno"] .ep-reintegration-selection :is(p, span, strong, summary) {
+  color: var(--layout-text);
+}
+:root[data-layout="mistico-moderno"] .ep-reintegration-selection :is(.ep-reintegration-cta, .ep-reintegration-footer .ep-gold-button) {
+  background: #6C3FA0 !important;
+  color: var(--layout-text) !important;
+  box-shadow: none !important;
+}
+:root[data-layout="mistico-moderno"] .ep-reintegration-selection input[type="checkbox"] {
+  accent-color: #6C3FA0;
+  flex-shrink: 0;
+}
+:root[data-layout="mistico-moderno"] .ep-reintegration-selection .ep-reintegration-footer {
+  flex-wrap: wrap;
+  border-color: var(--layout-border-card);
+}
+
+:root[data-layout="mistico-moderno"] .ep-reintegration-selection .ep-reintegration-acceptance {
+  padding: .875rem;
+}
+:root[data-layout="mistico-moderno"] .ep-reintegration-selection .ep-reintegration-acceptance span {
+  line-height: 1.4;
+}
+:root[data-layout="mistico-moderno"] .ep-reintegration-script {
+  background: #0A0F18 !important;
+  color: var(--layout-text);
+}
+:root[data-layout="mistico-moderno"] .ep-reintegration-script :is(.ep-reintegration-script-close, .ep-reintegration-script-card) {
+  background: #141F30;
+  color: var(--layout-text);
+  border-color: var(--layout-border-card);
+}
+:root[data-layout="mistico-moderno"] .ep-reintegration-script :is(h2, article p) {
+  color: var(--layout-text) !important;
+}
+:root[data-layout="mistico-moderno"] .ep-reintegration-script time {
+  color: var(--layout-text-secondary);
+}
+:root[data-layout="mistico-moderno"] .ep-reintegration-script-card[aria-current="step"] {
+  border-color: #A786CF;
+}

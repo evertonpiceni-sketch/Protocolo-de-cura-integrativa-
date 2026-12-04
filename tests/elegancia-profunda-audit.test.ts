@@ -104,11 +104,11 @@ test('o cadastro pré-seleção não reutiliza o antigo shell do Natural Sereno'
 });
 
 
-test('o seletor usa a prancha oficial do Estilo 2 e exige confirmação explícita', () => {
+test('o seletor exibe o acolhimento do Estilo 2 e exige confirmação explícita', () => {
   const modal = read('src/components/LayoutChoiceModal.tsx');
   const board = read('public/brand/elegancia-profunda/prancha-oficial.svg');
   const app = read('src/App.tsx');
-  assert.ok(modal.includes('/brand/elegancia-profunda/prancha-oficial.svg'));
+  assert.ok(modal.includes('/previa-acolhimento.webp'));
   assert.ok(board.includes('width="300" height="225" viewBox="0 0 300 225"'));
   assert.ok(board.includes('data:image/webp;base64,'));
   const payload = board.match(/data:image\/webp;base64,([A-Za-z0-9+/=]+)"/)?.[1] ?? '';

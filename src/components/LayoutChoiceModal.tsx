@@ -1,86 +1,10 @@
 import React, { useRef, useState } from 'react';
 import { useDialogFocus } from '../hooks/useDialogFocus';
 import { Check } from 'lucide-react';
-import { OFFICIAL_LAYOUTS, LayoutDefinition, LayoutId } from '../config/layouts';
-
-// Referências visuais oficiais dos quatro estilos; paletas e tratamentos seguem as decisões aprovadas mais recentes.
-const NATURAL_SERENO_OFFICIAL_BOARD = new URL('../../docs/visual-qa/natural-sereno/reference.jpg', import.meta.url).href;
+import { OFFICIAL_LAYOUTS, LayoutId } from '../config/layouts';
 
 interface LayoutChoiceModalProps {
   onSelect: (layout: LayoutId) => void | Promise<void>;
-}
-
-function LayoutPreview({ layout }: { layout: LayoutDefinition }) {
-  // A prévia do Estilo 3 usa a prancha oficial como referência visual aprovada.
-  const isEssenciaLuminosa = layout.id === 'essencia-luminosa';
-  const isNaturalSereno = layout.id === 'natural-sereno';
-  const previewBorder = layout.id === 'elegancia-profunda' ? 'rgba(212,175,119,.35)' : layout.id === 'mistico-moderno' ? 'rgba(108,63,160,.40)' : 'rgba(42,36,32,.10)';
-  if (isNaturalSereno) {
-    return (
-      <div
-        className="mt-4 flex h-[184px] w-full items-center justify-center overflow-hidden rounded-2xl border shadow-inner"
-        style={{ backgroundColor: '#FAF7F2', borderColor: 'rgba(200,157,82,.34)' }}
-        aria-hidden="true"
-      >
-        <img
-          src={NATURAL_SERENO_OFFICIAL_BOARD}
-          srcSet="/brand/natural-sereno/prancha-modelo.jpg 1536w"
-          alt=""
-          loading="lazy"
-          decoding="async"
-          draggable={false}
-          className="h-full w-full object-contain p-1"
-        />
-      </div>
-    );
-  }
-  if (layout.id === 'elegancia-profunda') {
-    // A prancha 1001194194.png orienta atmosfera e composição; decisões posteriores prevalecem: 21 dias, corpo neutro e logo discreto como assinatura.
-    return (
-      <div
-        className="mt-4 flex h-[184px] w-full items-center justify-center overflow-hidden rounded-2xl border shadow-inner"
-        style={{ backgroundColor: '#0B1712', borderColor: previewBorder }}
-        aria-hidden="true"
-      >
-        <img
-          src="/brand/elegancia-profunda/prancha-oficial.svg"
-          srcSet="/brand/elegancia-profunda/prancha-modelo.jpg 1536w"
-          alt=""
-          loading="lazy"
-          decoding="async"
-          draggable={false}
-          className="h-full w-full object-contain"
-        />
-      </div>
-    );
-  }
-  if (isEssenciaLuminosa) {
-    return (
-      <div
-        className="mt-4 flex h-[184px] w-full items-center justify-center overflow-hidden rounded-2xl border shadow-inner"
-        style={{ backgroundColor: '#FFFFF8', borderColor: 'rgba(198,164,106,.32)' }}
-        aria-hidden="true"
-      >
-        <img
-          src="/brand/essencia-luminosa/prancha-oficial.webp"
-          srcSet="/brand/essencia-luminosa/prancha-modelo.jpg 1536w"
-          alt=""
-          loading="lazy"
-          decoding="async"
-          draggable={false}
-          className="h-full w-full object-contain p-1"
-        />
-      </div>
-    );
-  }
-  if (layout.id === 'mistico-moderno') {
-    return (
-      <div className="mt-4 flex h-[184px] w-full items-center justify-center overflow-hidden rounded-2xl border shadow-inner" style={{ backgroundColor: '#0A181C', borderColor: previewBorder }} aria-hidden="true">
-        <img src="/brand/mistico-moderno/prancha-modelo.jpg" alt="" loading="lazy" decoding="async" draggable={false} className="h-full w-full object-contain p-1" />
-      </div>
-    );
-  }
-  return null;
 }
 
 export default function LayoutChoiceModal({ onSelect }: LayoutChoiceModalProps) {
@@ -114,21 +38,21 @@ export default function LayoutChoiceModal({ onSelect }: LayoutChoiceModalProps) 
   return (
     <div
       ref={dialogRef}
-      className="fixed inset-0 z-[160] flex items-start justify-center overflow-y-auto overscroll-contain bg-[#2A2420]/35 p-2 sm:p-5 backdrop-blur-md"
+      className="fixed inset-0 z-[160] flex items-center justify-center overflow-hidden bg-[#2A2420]/35 p-2 sm:p-4 backdrop-blur-md"
       role="dialog"
       aria-modal="true"
       aria-labelledby="layout-choice-title"
     >
-      <section className="my-2 w-full max-w-4xl rounded-[2rem] border border-[#E5DAC6] bg-[#FBF8F2] p-5 shadow-2xl sm:p-7">
-        <div className="mx-auto max-w-xl text-center">
+      <section className="flex max-h-full min-h-0 w-full max-w-4xl flex-col overflow-hidden rounded-[1.5rem] border border-[#E5DAC6] bg-[#FBF8F2] shadow-2xl">
+        <div className="mx-auto w-full shrink-0 px-4 pb-2 pt-3 text-center sm:pt-5">
           <p className="text-xs font-semibold uppercase tracking-[.2em] text-[#817460]">4 estilos, uma mesma essência</p>
-          <h2 id="layout-choice-title" className="mt-2 font-display text-3xl text-[#2A2420]">Escolha o que mais toca você</h2>
-          <p className="mt-2 text-sm leading-relaxed text-[#5C5248]">
-            Veja a prévia de cada atmosfera, selecione uma opção e confirme. A jornada, os conteúdos e seus dados permanecem iguais.
+          <h2 id="layout-choice-title" className="mt-1 font-display text-2xl text-[#2A2420] sm:text-3xl">Escolha o que mais toca você</h2>
+          <p className="mt-1 text-xs leading-relaxed text-[#5C5248] sm:text-sm">
+            Veja como é a tela de acolhimento de cada estilo.
           </p>
         </div>
 
-        <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <div className="grid min-h-0 grid-cols-2 gap-2 overflow-y-auto overscroll-contain px-3 py-2 sm:grid-cols-4 sm:gap-3 sm:px-5 sm:py-3">
           {OFFICIAL_LAYOUTS.map(layout => {
             const isSelected = selectedLayout === layout.id;
             const isEssenciaCard = layout.id === 'essencia-luminosa';
@@ -147,41 +71,34 @@ export default function LayoutChoiceModal({ onSelect }: LayoutChoiceModalProps) 
                 onClick={() => { setSelectedLayout(layout.id); setSaveError(null); }}
                 disabled={isSaving}
                 aria-pressed={isSelected}
-                className={`group min-h-36 rounded-2xl border bg-white/85 p-5 text-left transition hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 ${focusRingClass} ${selectionClasses}`}
+                className={`group min-w-0 rounded-xl border bg-white/85 p-2 text-left transition hover:shadow-md sm:p-3 focus-visible:outline-none focus-visible:ring-2 ${focusRingClass} ${selectionClasses}`}
               >
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <h3 className="font-display text-xl font-semibold text-[#2A2420]">{layout.name}</h3>
-                    <p className="mt-1 text-xs leading-relaxed text-[#5C5248]">{layout.description}</p>
-                  </div>
-                  <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition ${isSelected ? (isEssenciaCard ? 'border-[#C6A46A] bg-[#C6A46A] text-white opacity-100' : 'border-[#B88736] bg-[#B88736] text-white opacity-100') : (isEssenciaCard ? 'border-[#E5DAC6] text-[#C6A46A] opacity-0 group-hover:opacity-100' : 'border-[#E5DAC6] text-[#B88736] opacity-0 group-hover:opacity-100')}`} aria-hidden="true">
-                    <Check size={16} />
+                <img
+                  src={`/brand/${layout.id}/previa-acolhimento.webp`}
+                  alt=""
+                  width={390}
+                  height={620}
+                  decoding="async"
+                  draggable={false}
+                  className="mx-auto h-[clamp(5.5rem,24dvh,9rem)] w-auto max-w-full rounded-lg border border-[#E5DAC6] object-contain sm:h-[clamp(9rem,39dvh,17rem)]"
+                />
+                <div className="mt-2 flex min-h-9 items-center justify-between gap-1.5">
+                  <h3 className="min-w-0 font-display text-sm font-semibold leading-tight text-[#2A2420] sm:text-lg">{layout.name}</h3>
+                  <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition ${isSelected ? (isEssenciaCard ? 'border-[#C6A46A] bg-[#C6A46A] text-white opacity-100' : 'border-[#A87E37] bg-[#A87E37] text-white') : 'border-[#E5DAC6] text-transparent'}`} aria-hidden="true">
+                    <Check size={12} />
                   </span>
-                </div>
-                <LayoutPreview layout={layout} />
-                <div className="mt-4 flex gap-2" aria-hidden="true">
-                  {(layout.id === 'natural-sereno'
-                    ? layout.swatches
-                    : layout.id === 'essencia-luminosa'
-                      ? ['#FFFFF8', '#C6A46A', '#F7F3E8', '#A6B49B']
-                      : layout.id === 'elegancia-profunda'
-                        ? ['#0B1712', '#2E6B4F', '#D4AF37', '#E5D3B1', '#8A5D3B', '#F4F1EB']
-                        : layout.swatches
-                  ).map((color, index) => (
-                    <span key={index} className="h-3 flex-1 rounded-full border shadow-inner" style={{ backgroundColor: color, borderColor: layout.id === 'elegancia-profunda' ? 'rgba(212,175,119,.35)' : layout.id === 'mistico-moderno' ? 'rgba(108,63,160,.40)' : 'rgba(42,36,32,.10)' }} />
-                  ))}
                 </div>
               </button>
             );
           })}
         </div>
 
-        <div className="mt-6 flex flex-col items-center gap-2 border-t border-[#E5DAC6] pt-5">
+        <div className="shrink-0 flex flex-col items-center gap-1.5 border-t border-[#E5DAC6] px-3 pt-2 pb-[max(.5rem,env(safe-area-inset-bottom))] sm:p-4">
           <button
             type="button"
             disabled={!selectedLayout || isSaving}
             onClick={confirmSelection}
-            className={`min-h-12 w-full max-w-sm rounded-xl ${confirmButtonTone} px-6 py-3 text-sm font-bold uppercase tracking-[.12em] text-[#2A2420] shadow-lg transition hover:-translate-y-0.5 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0 disabled:hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2`}
+            className={`min-h-11 w-full max-w-sm rounded-xl ${confirmButtonTone} px-3 py-2 text-xs sm:text-sm font-bold uppercase tracking-[.12em] text-[#2A2420] shadow-lg transition hover:-translate-y-0.5 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0 disabled:hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2`}
           >
             {isSaving ? 'Salvando escolha…' : selectedDefinition ? `Confirmar ${selectedDefinition.name}` : 'Selecione um estilo'}
           </button>
