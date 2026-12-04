@@ -344,7 +344,7 @@ export default function MeditationSession({
 
       <header className="relative z-20 flex items-center justify-between px-6 py-4 border-b border-[#E5DAC6] bg-[#FAF7F2]/90 backdrop-blur-md">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-full border border-[#B88736]/30 flex items-center justify-center bg-[#FAF4E8]">
+          <div className="ep-session-day-number w-8 h-8 rounded-full border border-[#B88736]/30 flex items-center justify-center bg-[#FAF4E8]">
             <span className="text-xs font-serif text-[#8F631E] font-bold">{dayNumber}</span>
           </div>
           <div>

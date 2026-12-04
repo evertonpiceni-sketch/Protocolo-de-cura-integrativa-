@@ -73,7 +73,7 @@ test('all Hz-labelled audio entrypoints use the exact Solfeggio oscillator', () 
   assert.ok(arcanjo.includes('DISTANCE_TREATMENT_SCRIPT'));
   assert.ok(arcanjo.includes('audioEngine.startSynth(`${config.freq}hz`)'));
   assert.ok(arcanjo.includes('APPROVED_SECTIONS.map(section => section.ttsScript)'));
-  assert.ok(integrity.includes('engine.startBG = (type: any) =>'));
+  assert.match(integrity, /engine\.startBG = \(type: any,/);
   assert.ok(integrity.includes('engine.startSynth = (type: any) =>'));
   assert.ok(integrity.includes('solfeggioTone.start(Number(match[1])'));
   assert.ok(integrity.includes('engine.getCurrentSynthType = () => exactBackgroundType || originalGetCurrentSynthType()'));

@@ -27,7 +27,6 @@ export default function PersonalJourney21({ onClose, initialCompletedDays, onCom
   const cueRequestRef = useRef<AbortController | null>(null);
   const lastCueRef = useRef(-1);
   const cuePendingRef = useRef(false);
-  const cueRetryAtRef = useRef<Record<number, number>>({});
   const [playbackError, setPlaybackError] = useState<string | null>(null);
   const [voiceLoading, setVoiceLoading] = useState(false);
   const [activeCueIndex, setActiveCueIndex] = useState(-1);
@@ -55,6 +54,7 @@ export default function PersonalJourney21({ onClose, initialCompletedDays, onCom
   const item = REINTEGRATION_DAYS[day - 1];
   // Asset names are zero-padded (dia-01.png … dia-21.png) in public/brand/days.
   const dayArtworkUrl = `/brand/days/dia-${String(day).padStart(2, '0')}.png`;
+  const isMisticoModerno = typeof document !== 'undefined' && document.documentElement.dataset.layout === 'mistico-moderno';
   const isEleganciaProfunda = typeof document !== 'undefined' && document.documentElement.dataset.layout === 'elegancia-profunda';
   const elapsedSeconds = musicRef.current?.currentTime || 0;
   const totalSeconds = musicRef.current?.duration || 1797;
@@ -114,6 +114,16 @@ export default function PersonalJourney21({ onClose, initialCompletedDays, onCom
     if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused';
   };
 
+  const pauseForVoiceError = (message: string) => {
+    playingRef.current = false;
+    musicRef.current?.pause();
+    setPlaying(false);
+    setVoiceLoading(false);
+    setPlaybackError(message);
+    releaseWakeLock();
+    if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused';
+  };
+
   const playCueForTime = async (currentTime: number) => {
     if (playingRef.current && isReintegrationAbsorption(currentTime)) {
       if (cuePendingRef.current || voiceRef.current) clearVoice();
@@ -122,7 +132,6 @@ export default function PersonalJourney21({ onClose, initialCompletedDays, onCom
     if (!playingRef.current || cuePendingRef.current || (voiceRef.current && !voiceRef.current.paused)) return;
     const dueCue = currentReintegrationCue(item.audioCues, currentTime, lastCueRef.current);
     if (dueCue < 0 || dueCue <= lastCueRef.current) return;
-    if (Date.now() < (cueRetryAtRef.current[dueCue] || 0)) return;
     const cue = item.audioCues[dueCue];
 
     cuePendingRef.current = true;
@@ -148,26 +157,25 @@ export default function PersonalJourney21({ onClose, initialCompletedDays, onCom
         cuePendingRef.current = false; void playCueForTime(musicRef.current?.currentTime || 0);
       };
       voice.onerror = () => {
-        setPlaybackError('Não foi possível reproduzir a narração. Pause e toque em Continuar para tentar novamente.');
-        if (voiceRef.current === voice) voiceRef.current = null;
-        cueRetryAtRef.current[dueCue] = Date.now() + 5000;
-        cuePendingRef.current = false;
+        if (voiceRef.current !== voice) return;
+        clearVoice();
+        lastCueRef.current = Math.min(lastCueRef.current, dueCue - 1);
+        pauseForVoiceError('Não foi possível reproduzir a narração deste dia. Toque em Continuar para tentar novamente.');
       };
       await voice.play();
       if (controller.signal.aborted || !sessionActiveRef.current || !playingRef.current) { voice.pause(); return; }
       setPlaybackError(null);
-      delete cueRetryAtRef.current[dueCue];
       lastCueRef.current = dueCue;
       if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing';
     } catch (error: any) {
       if (error?.name !== 'AbortError' && !controller.signal.aborted && currentReintegrationCue(item.audioCues, musicRef.current?.currentTime || 0, lastCueRef.current) === dueCue) {
-        setPlaybackError('A narração não pôde ser carregada. Pause e toque em Continuar para tentar novamente.');
-        cueRetryAtRef.current[dueCue] = Date.now() + 5000;
+        voiceRef.current?.pause();
+        pauseForVoiceError('A narração deste dia não pôde ser carregada. Toque em Continuar para tentar novamente.');
       }
     } finally {
       window.clearTimeout(timeout);
       if (cueRequestRef.current === controller) {
-        if (controller.signal.reason === 'timeout') setPlaybackError('A narração demorou para responder. Pause e tente continuar novamente.');
+        if (controller.signal.reason === 'timeout') pauseForVoiceError('A narração demorou para responder. Toque em Continuar para tentar novamente.');
         setVoiceLoading(false);
         cueRequestRef.current = null;
         if (!voiceRef.current || voiceRef.current.paused) cuePendingRef.current = false;
@@ -183,7 +191,7 @@ export default function PersonalJourney21({ onClose, initialCompletedDays, onCom
   }, []);
   useEffect(() => {
     stopSession(); setAccepted(false); setStarted(false); setAudioProgress(0); setPlaybackError(null); setVoiceLoading(false);
-    lastCueRef.current = -1; cuePendingRef.current = false; cueRetryAtRef.current = {};
+    lastCueRef.current = -1; cuePendingRef.current = false;
     setActiveCueIndex(-1); setShowScript(false);
     if (musicRef.current) musicRef.current.currentTime = 0;
   }, [day]);
@@ -255,7 +263,6 @@ export default function PersonalJourney21({ onClose, initialCompletedDays, onCom
   const startGuidedMeditation = async () => {
     if (!accepted) return;
     setPlaybackError(null);
-    cueRetryAtRef.current = {};
     endedRef.current = false;
     sessionActiveRef.current = true;
     // Defensive guard against global audio being reactivated by the same click/touch gesture.
@@ -275,10 +282,10 @@ export default function PersonalJourney21({ onClose, initialCompletedDays, onCom
       await requestWakeLock(); void playCueForTime(musicRef.current?.currentTime || 0); return;
     }
     audioEngine.stopSpeech();
-    setStarted(true); clearVoice(); lastCueRef.current = -1; cueRetryAtRef.current = {};
+    setStarted(true); clearVoice(); lastCueRef.current = -1;
     playingRef.current = true; setPlaying(true);
     if (musicRef.current) { musicRef.current.volume = 0.22; musicRef.current.currentTime = 0; }
-    // The first neural cue is requested immediately from the same user gesture as Play.
+    // Request narration and unlock the soundtrack from the same Play gesture.
     void playCueForTime(0);
     await musicRef.current?.play().catch(musicPlaybackFailed);
       if (!playingRef.current) return;
@@ -307,7 +314,7 @@ export default function PersonalJourney21({ onClose, initialCompletedDays, onCom
     <audio ref={musicRef} src={REINTEGRATION_MUSIC_URL} preload="auto" playsInline onError={() => { if (sessionActiveRef.current) musicPlaybackFailed(); }}
       onTimeUpdate={event => { const audio=event.currentTarget; if(Number.isFinite(audio.duration)&&audio.duration>0)setAudioProgress((audio.currentTime/audio.duration)*100); void playCueForTime(audio.currentTime); }}
       onEnded={() => { endedRef.current=true; clearVoice(); playingRef.current=false; setPlaying(false); setAudioProgress(100); releaseWakeLock(); if ('mediaSession' in navigator) navigator.mediaSession.playbackState='none'; }}/>
-    <main className="mx-auto w-full max-w-[620px]">
+    <main className="ep-reintegration-selection mx-auto w-full max-w-[620px]">
       <div className="ep-reintegration-top-actions mb-4 flex flex-wrap items-center justify-between gap-2">
         <button onClick={() => { stopSession(); onClose(); }} className="ep-reintegration-top-button flex items-center gap-2 rounded-full border border-[#E5DAC6] bg-white/80 px-4 py-2 text-sm font-semibold text-[#524842] shadow-[0_10px_24px_rgba(0,0,0,.06)] backdrop-blur-md"><ArrowLeft size={17}/>Voltar ao início</button>
         <div className="flex flex-wrap gap-2">
@@ -316,11 +323,20 @@ export default function PersonalJourney21({ onClose, initialCompletedDays, onCom
         </div>
       </div>
       <section className="ep-reintegration-panel overflow-hidden rounded-[2rem]">
-        <div className="ep-reintegration-luminous px-6 py-7 text-[#2A2420] bg-gradient-to-br from-[#FBF8F2] to-[#F3EBDD]">
+        {isMisticoModerno ? (
+          <div className="ep-reintegration-day-picker px-5 py-4 sm:px-6">
+            <h1 className="font-display text-2xl">Reintegração da Vida</h1>
+            <label htmlFor="reintegration-day" className="mt-3 block text-sm">Escolha o dia</label>
+            <select id="reintegration-day" value={day} onChange={event => setDay(Number(event.target.value))} className="mt-1.5 min-h-11 w-full rounded-xl border px-3 text-sm">
+              {REINTEGRATION_DAYS.map(entry => <option key={entry.day} value={entry.day}>Dia {entry.day} · {entry.title}{completed.includes(entry.day) ? ' (concluído)' : ''}</option>)}
+            </select>
+          </div>
+        ) : <div className="ep-reintegration-luminous px-6 py-7 text-[#2A2420] bg-gradient-to-br from-[#FBF8F2] to-[#F3EBDD]">
           <p className="text-xs font-semibold uppercase tracking-[.2em] text-[#B88736]">21 Dias para Voltar para Mim</p><p className="mt-2 font-display text-xl italic">Reintegração da Vida</p><h1 className="mt-3 font-display text-3xl leading-tight">Dia {day}: {item.title}</h1><p className="mt-3 text-base leading-7 text-[#5C5248]">{item.cycle}</p>
           <div className="mt-5 h-2 overflow-hidden rounded-full bg-[#E5DAC6]"><div className="h-full rounded-full bg-[#B88736]" style={{width:`${Math.round((completed.length/21)*100)}%`}}/></div><p className="mt-2 text-xs text-[#85786C]">{completed.length} de 21 momentos concluídos</p>
-        </div>
+        </div>}
         <div className="space-y-5 p-5 text-[#2A2420] sm:p-6">
+          {!isMisticoModerno && <>
           <div className="ep-reintegration-day-grid grid grid-cols-7 gap-2">{REINTEGRATION_DAYS.map(entry => <button key={entry.day} onClick={() => setDay(entry.day)} aria-label={`Abrir dia ${entry.day}`} aria-pressed={day===entry.day} data-completed={completed.includes(entry.day)} className={`ep-reintegration-day-button flex aspect-square items-center justify-center rounded-full border text-xs font-bold shadow-[0_8px_18px_rgba(0,0,0,.12)] ${day===entry.day?'border-[#D6A756] bg-gradient-to-br from-[#D6A756] to-[#9E6E24] text-[#2A2420]':completed.includes(entry.day)?'border-[#B88736]/55 bg-[#B88736]/14 text-[#D6A756]':'border-[#B88736]/18 bg-white/80 text-[#85786C]'}`}>{completed.includes(entry.day)?<Check size={14}/>:entry.day}</button>)}</div>
           <article className="ep-reintegration-card rounded-3xl border border-[#E5DAC6] bg-white/85 p-5 shadow-sm"><p className="text-xs uppercase tracking-[.16em] text-[#B88736]">Intenção do dia</p><p className="mt-2 text-base leading-7 text-[#5C5248]">{item.intention}</p></article>
           <section className="ep-reintegration-player-card relative overflow-hidden rounded-[2rem] border border-[#E5DAC6] bg-white/80 shadow-[0_18px_44px_rgba(90,72,52,.08)]">
@@ -337,6 +353,7 @@ export default function PersonalJourney21({ onClose, initialCompletedDays, onCom
                 </div>
               </div>
             </div></section>
+          </>}
           <label className="ep-reintegration-acceptance ep-reintegration-card flex cursor-pointer items-start gap-3 rounded-3xl border border-[#E5DAC6] bg-white/85 p-5 shadow-sm"><input type="checkbox" checked={accepted} onChange={e=>setAccepted(e.target.checked)} className="mt-1 h-5 w-5 accent-[#B88736]"/><span className="text-sm leading-6 text-[#2A2420]">{getReintegrationAcceptance(day)}</span></label>
           {!started && playbackError && <p role="alert" className="rounded-xl border border-rose-300 bg-rose-50 p-4 text-sm text-rose-900">{playbackError}</p>}
           {!started && voiceLoading && <p role="status" className="text-center text-sm">Preparando a narração…</p>}

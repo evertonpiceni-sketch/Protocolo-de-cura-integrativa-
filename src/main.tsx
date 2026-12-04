@@ -11,7 +11,6 @@ import './mistico-moderno-modal-audit.css';
 import './mistico-moderno-dashboard-audit.css';
 import './mistico-moderno-header-audit.css';
 import './mistico-moderno-guides-audit.css';
-import './mistico-moderno-session-audit.css';
 import './mistico-moderno-courses-audit.css';
 import './mistico-moderno-maps-audit.css';
 import './mistico-moderno-achievements-audit.css';
@@ -91,6 +90,7 @@ import './natural-sereno-guides-semantic-audit.css';
 import './natural-sereno-legacy-green-audit.css';
 import './reference-fonts.css';
 import './reference-layouts.css';
+import './mistico-moderno-session-audit.css';
 // Latest approved Natural Sereno decisions must win over every older audit/refinement layer.
 // Keep this import last among Natural Sereno theme CSS so discarded green/amber/indigo
 // inheritance cannot regain precedence through cascade order.

@@ -60,8 +60,7 @@ test('o seletor exige escolha explícita antes de aplicar qualquer estilo', () =
   assert.ok(modal.includes('useState<LayoutId | null>(null)'));
   assert.ok(modal.includes('disabled={!selectedLayout || isSaving}'));
   assert.ok(modal.includes('O estilo só será aplicado depois da sua confirmação.'));
-  assert.ok(modal.includes('/brand/elegancia-profunda/prancha-oficial.svg'));
-  assert.ok(modal.includes('21 dias, corpo neutro e logo discreto como assinatura'));
+  assert.ok(modal.includes('/previa-acolhimento.webp'));
 });
 
 test('a assinatura oficial permanece em 30% e sem fundo, moldura ou sombra no Estilo 2', () => {

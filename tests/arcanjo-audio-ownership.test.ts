@@ -13,6 +13,7 @@ test('a posse do áudio do Arcanjo usa o contêiner estável, não a imagem anti
   assert.match(ownership, /document\.querySelector\(ARCANJO_VIEW_MARKER\)/);
   assert.match(ownership, /Boolean\(protocolRoot && !protocolRoot\.closest\(DASHBOARD_MARKER\)\)/);
   assert.doesNotMatch(ownership, /img\[alt="Pessoa em meditação com os sete chakras"\]/);
-  assert.match(ownership, /if \(arcanjoOwnsAudio\(\)\) \{\s*audioEngine\.stopBG\(\);\s*return;/s);
-  assert.match(ownership, /if \(isArcanjoViewMounted\(\)\) \{\s*releaseOpeningGuard\(\);\s*audioEngine\.stopBG\(\);/s);
+  assert.match(ownership, /if \(arcanjoOwnsAudio\(\) && owner !== 'arcanjo'\) return;/);
+  assert.match(ownership, /if \(mounted && !wasMounted\) \{\s*releaseOpeningGuard\(\);\s*audioEngine\.stopBG\(\);/s);
+  assert.match(component, /startBG\(isSolfeggioFrequency\(practiceMusic\) \? 'waves' : practiceMusic, 'arcanjo'\)/);
 });

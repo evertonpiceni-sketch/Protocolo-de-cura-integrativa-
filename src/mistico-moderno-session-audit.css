@@ -1,14 +1,12 @@
 :root[data-layout="mistico-moderno"] #meditation-session{
   background:
     radial-gradient(circle at 50% 18%,rgba(93,61,145,.18),transparent 34%),
-    radial-gradient(circle at 18% 82%,rgba(16,112,93,.12),transparent 30%),
     linear-gradient(180deg,#060914 0%,#0a1020 48%,#080b16 100%)!important;
   color:#f3ecdf!important;
 }
 
 :root[data-layout="mistico-moderno"] #meditation-session .ep-session-backdrop{
-  opacity:.82;
-  mix-blend-mode:screen;
+  display:none;
 }
 
 :root[data-layout="mistico-moderno"] #meditation-session header{
@@ -60,4 +58,119 @@
   color:#0b0e16!important;
   border:1px solid rgba(244,211,139,.5)!important;
   box-shadow:0 10px 28px rgba(197,155,77,.18)!important;
+}
+
+:root[data-layout="mistico-moderno"] #meditation-session {
+  --mistico-player-width: 34rem;
+}
+:root[data-layout="mistico-moderno"] #meditation-session > header {
+  flex-shrink: 0;
+}
+:root[data-layout="mistico-moderno"] #meditation-session:not([data-session-phase="playing"]) > main:empty {
+  display: none;
+}
+:root[data-layout="mistico-moderno"] #meditation-session :is(.ep-acceptance-portal, .ep-session-checkin) {
+  width: calc(100% - 2rem) !important;
+  max-width: var(--mistico-player-width) !important;
+  margin-inline: auto !important;
+  min-height: 0;
+  padding: 0;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+}
+:root[data-layout="mistico-moderno"] #meditation-session :is(.ep-acceptance-portal, .ep-session-checkin) > div {
+  background: #101827 !important;
+  color: #F4F1E8;
+  border-color: #D7BD7C55 !important;
+  padding: clamp(.875rem, 3vw, 1.5rem);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+:root[data-layout="mistico-moderno"] #meditation-session .ep-session-dialog-content {
+  display: block;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+:root[data-layout="mistico-moderno"] #meditation-session :is(.ep-acceptance-actions, .ep-checkin-action) {
+  flex-shrink: 0;
+  background: #101827;
+  padding-block: .5rem;
+}
+:root[data-layout="mistico-moderno"] #meditation-session .ep-checkin-scale {
+  background: #19253A !important;
+  border-color: #D7BD7C55 !important;
+}
+:root[data-layout="mistico-moderno"] #meditation-session .ep-checkin-scale-label {
+  flex-wrap: wrap;
+  gap: .25rem .75rem;
+}
+:root[data-layout="mistico-moderno"] #meditation-session .ep-session-checkin :is(p, span, textarea) {
+  color: #F4F1E8 !important;
+}
+:root[data-layout="mistico-moderno"] #meditation-session .ep-session-checkin textarea {
+  background: #19253A;
+  border-color: #D7BD7C55;
+}
+:root[data-layout="mistico-moderno"] #meditation-session .ep-session-checkin button[aria-pressed="true"] {
+  background: #3A2856 !important;
+  border-color: #D7BD7C !important;
+}
+:root[data-layout="mistico-moderno"] #meditation-session .ep-acceptance-declaration {
+  background: #19253A !important;
+  border-color: #D7BD7C55 !important;
+}
+:root[data-layout="mistico-moderno"] #meditation-session .ep-acceptance-portal :is(p, span) {
+  color: #F4F1E8 !important;
+}
+:root[data-layout="mistico-moderno"] #meditation-session .ep-acceptance-portal .ep-acceptance-declaration [class*="text-[#8F631E]"] {
+  color: #D7BD7C !important;
+}
+:root[data-layout="mistico-moderno"] #meditation-session :is(.ep-acceptance-emblem, .ep-protocol-body) {
+  display: none;
+}
+:root[data-layout="mistico-moderno"] #meditation-session .ep-session-day-number {
+  background: #19253A !important;
+  color: #D7BD7C;
+}
+:root[data-layout="mistico-moderno"] #meditation-session .ep-session-day-number span {
+  color: inherit;
+}
+
+:root[data-layout="mistico-moderno"] #meditation-session.ep-session[data-session-phase="playing"] > :is(main, footer) {
+  width: calc(100% - 2rem) !important;
+  max-width: var(--mistico-player-width) !important;
+  margin-inline: auto !important;
+  padding-inline: 0 !important;
+}
+:root[data-layout="mistico-moderno"] #meditation-session.ep-session[data-session-phase="playing"] > :is(header, footer) {
+  background: #101827 !important;
+}
+:root[data-layout="mistico-moderno"] #meditation-session.ep-session[data-session-phase="playing"] :is(.ep-stage-badge, .ep-session-mantra),
+:root[data-layout="mistico-moderno"] #meditation-session.ep-session[data-session-phase="playing"] > header > div:first-child > div:first-child,
+:root[data-layout="mistico-moderno"] #meditation-session.ep-session[data-session-phase="playing"] > :is(header, footer) button:not(.ns-play-toggle) {
+  background: #19253A !important;
+}
+:root[data-layout="mistico-moderno"] #meditation-session.ep-session[data-session-phase="playing"] .ep-breathing-guide > div:first-child {
+  background: transparent !important;
+}
+:root[data-layout="mistico-moderno"] #meditation-session [aria-label="Etapas do protocolo"],
+:root[data-layout="mistico-moderno"] #meditation-session.ep-session[data-session-phase="playing"] .ns-session-title {
+  display: none;
+}
+:root[data-layout="mistico-moderno"] #meditation-session.ep-session[data-session-phase="playing"] > footer {
+  border: 1px solid #D7BD7C55;
+  border-radius: 1rem;
+  margin-bottom: max(.75rem, env(safe-area-inset-bottom));
+}
+:root[data-layout="mistico-moderno"] #meditation-session.ep-session[data-session-phase="playing"] > footer > div {
+  padding-inline: .75rem;
+}
+
+:root[data-layout="mistico-moderno"] #meditation-session .ep-acceptance-actions button {
+  padding-inline: .75rem;
+  min-height: 44px;
 }

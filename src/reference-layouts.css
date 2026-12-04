@@ -49,7 +49,7 @@
   --ref-accent: #D7BD7C;
   --ref-gold: #D4AF37;
   /* Dedicated night palette; no Natural Sereno/Reintegração scene inheritance. */
-  --ref-scene: url('/brand/mistico-moderno/acolhimento-modelo.webp');
+  --ref-scene: none;
   --ref-arrival: var(--ref-scene);
   --ref-veil: linear-gradient(180deg, #0A0F18, #141F30 60%, #0A0F18);
   --ref-heading: 'Cormorant Garamond', Georgia, serif;
@@ -346,7 +346,7 @@
 :root[data-layout="elegancia-profunda"] #cura-main-layout .reference-layout :is(.ns-profile-progress,.ns-result-item) :is(small,span,svg) { color: #59634D !important; }
 :root[data-layout="elegancia-profunda"] #cura-main-layout .reference-layout .ns-home-content > .ns-home-message { min-height: 235px !important; background: linear-gradient(180deg,transparent,#0B171200 35%,#0B1712C7),var(--ref-scene) center 67%/cover no-repeat !important; }
 :root[data-layout="essencia-luminosa"] #cura-main-layout .reference-layout .ns-home-scene { background: linear-gradient(180deg,#FFFFF8D9,#FFFFF8B3 55%,transparent),var(--ref-scene) center 30%/cover no-repeat !important; }
-:root[data-layout="mistico-moderno"] #cura-main-layout .reference-layout .ns-home-content > .ns-home-message { background: linear-gradient(90deg,#0A181C33,#0A181CD9),var(--ref-scene) center 65%/cover no-repeat !important; text-align: right; }
+:root[data-layout="mistico-moderno"] #cura-main-layout .reference-layout .ns-home-content > .ns-home-message { background: var(--ref-surface) !important; text-align: right; }
 :root[data-layout]:where(:not([data-layout="natural-sereno"])) #cura-main-layout .reference-layout .ns-page-heading { background: linear-gradient(180deg,color-mix(in srgb,var(--ref-paper) 85%,transparent),var(--ref-paper)),var(--ref-scene) center 5%/cover no-repeat !important; }
 :root[data-layout] #cura-main-layout .reference-layout:is(.ep-home-needs-anamnesis,.ep-home-needs-access,.ep-home-needs-protocol) .ns-current-day { display: none !important; }
 @media (min-width:768px) { :root[data-layout="elegancia-profunda"] #cura-main-layout .reference-layout .ns-dock { grid-column: 1/-1; } }
@@ -361,6 +361,13 @@
 :root[data-layout]:where(:not([data-layout="natural-sereno"])) #cura-main-layout .reference-layout .ns-welcome-audio { margin-top: auto; }
 :root[data-layout] #cura-main-layout .reference-layout .ns-welcome-status { color: #FAF7F2 !important; }
 :root[data-layout] #cura-main-layout .reference-layout.ns-welcome .ns-signature { color: #FAF7F2 !important; margin-bottom: 0; }
+:root[data-layout="mistico-moderno"] #cura-main-layout .reference-layout.ns-welcome {
+  background: var(--ref-veil) !important;
+}
+:root[data-layout="mistico-moderno"] #cura-main-layout .reference-layout .ns-welcome-content :is(h1, p:first-of-type) {
+  color: var(--ref-ink) !important;
+  text-shadow: none;
+}
 /* The four model players use light reading over an immersive dark scene.
    Scope to active playback so acceptance, check-in, script dialogs and the
    independent Reintegração experience retain their existing behavior. */
@@ -487,7 +494,6 @@
 :root[data-layout="mistico-moderno"] #cura-main-layout .reference-layout .ns-home-scene { min-height: 174px !important; }
 :root[data-layout="mistico-moderno"] #cura-main-layout .reference-layout .ref-home-intention { margin: 20px 0 0; color: #DFDAC6; text-align: center; font: italic 17px/1.5 'Lora',Georgia,serif; }
 :root[data-layout="mistico-moderno"] #cura-main-layout .reference-layout .ns-current-day { min-height: 92px !important; }
-:root[data-layout="mistico-moderno"] #cura-main-layout .reference-layout .ns-current-day > img { width: 68px; height: 68px; }
 :root[data-layout="mistico-moderno"] #cura-main-layout .reference-layout .ns-home-content > .ns-home-message { min-height: 210px !important; }
 @media (max-width:767px) {
   :root[data-layout="natural-sereno"] #cura-main-layout .reference-layout .ns-home-scene { min-height: calc(100svh - 136px) !important; }
@@ -550,3 +556,7 @@
 :root[data-layout] #arcanjo-protocol-view[data-integrated-reiki] .ep-gold-button {background:var(--ref-surface)!important;color:var(--ref-ink)!important;}
 
 :root[data-layout] #arcanjo-protocol-view[data-integrated-reiki] .ep-gold-button svg {color:var(--ref-ink)!important;}
+
+:root[data-layout="mistico-moderno"] #cura-main-layout .reference-layout :is(.ns-audio-wave, .ns-row > img) {
+  display: none;
+}
