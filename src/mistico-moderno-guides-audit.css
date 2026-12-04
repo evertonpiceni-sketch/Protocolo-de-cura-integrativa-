@@ -60,8 +60,18 @@
   box-shadow:0 0 0 2px rgba(212,175,55,.34)!important;
 }
 
-:root[data-layout="mistico-moderno"] #anamnesis-recommended-treatment {
+:root[data-layout="mistico-moderno"] #anamnesis-modal #anamnesis-recommended-treatment {
   background: #101827 !important;
+  border-color: rgba(148,126,194,.32) !important;
+}
+
+:root[data-layout="mistico-moderno"] #anamnesis-modal #anamnesis-recommended-treatment [class*="text-amber"] {
+  color: #E5CA94 !important;
+}
+
+:root[data-layout="mistico-moderno"] #anamnesis-modal #anamnesis-recommended-treatment :is([class*="bg-amber"],[class*="bg-[#B88736]/20"]) {
+  background: #242238 !important;
+  border-color: rgba(148,126,194,.35) !important;
 }
 :root[data-layout="mistico-moderno"] #anamnesis-recommended-treatment .ep-assessment-reiki {
   background: #141F30 !important;
