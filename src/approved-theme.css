@@ -998,3 +998,29 @@ body::before{
     background-position: center 42% !important;
   }
 }
+
+/* Extend the welcome palette to the access forms. */
+:root:not([data-layout]) #profile-setup-view .ep-auth-nature-bg {
+  background: linear-gradient(180deg, rgba(27,31,23,.04), rgba(27,31,23,.38)),
+    url('/brand/natural-sereno/vale-amanhecer.webp') center 41% / cover no-repeat !important;
+}
+:root:not([data-layout]) #profile-setup-view #onboarding-card.ep-auth-card {
+  background: linear-gradient(155deg,#FFFBEE,#F2E5CC) !important;
+  border-color: #DAC8A7 !important;
+}
+:root:not([data-layout]) #profile-setup-view #onboarding-card .ep-brand-signature-wrap {
+  width: clamp(7rem,27vw,9rem) !important;
+  height: clamp(7rem,27vw,9rem) !important;
+  margin-bottom: 1rem;
+}
+:root:not([data-layout]) #profile-setup-view #onboarding-card .ep-brand-signature {
+  opacity: .87 !important;
+  filter: none !important;
+  mix-blend-mode: multiply !important;
+}
+:root:not([data-layout]) #profile-setup-view #auth-tabs button[class*="bg-"],
+:root:not([data-layout]) #profile-setup-view #onboarding-card :is(#register-form,#login-form) button[type="submit"] {
+  background: linear-gradient(145deg,#ECD09A,#C69C56) !important;
+  border-color: #AD8547 !important;
+  color: #342616 !important;
+}
