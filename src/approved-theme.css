@@ -1064,3 +1064,24 @@ body::before{
   justify-content: center;
   align-self: start;
 }
+
+:root:not([data-layout]) #profile-setup-view:not([data-auth-view="welcome"]) {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+:root:not([data-layout]) #profile-setup-view:not([data-auth-view="welcome"]) > .ep-auth-brand-header img {
+  display: block;
+  width: clamp(5.5rem, 23vw, 7rem);
+  height: auto;
+  opacity: 1 !important;
+  mix-blend-mode: multiply;
+}
+:root:not([data-layout]) #profile-setup-view #onboarding-card #auth-tabs {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  gap: .5rem;
+  padding: 0;
+}

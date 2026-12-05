@@ -214,16 +214,13 @@ export default function ProfileSetup({ onComplete }: ProfileSetupProps) {
       </div>
       <div className="ep-auth-light-vignette absolute inset-0 pointer-events-none" />
 
-      {activeTab === 'welcome' && (
-        <header className="ep-auth-brand-header">{brandSignature}</header>
-      )}
+      <header className="ep-auth-brand-header">{brandSignature}</header>
 
       <div className="ep-auth-card w-full max-w-xl rounded-[1.9rem] p-5 sm:p-7 md:p-8 space-y-6 relative overflow-hidden" id="onboarding-card">
         {/* Decorative corner glow */}
         <div className="absolute -top-12 -right-12 w-24 h-24 bg-[#A99B84]/10 rounded-full blur-xl pointer-events-none" />
 
         <div className="text-center space-y-2">
-          {activeTab !== 'welcome' && brandSignature}
           <span className="text-xs font-sans tracking-widest text-[#817460] uppercase font-semibold">Terapias Holísticas e Bem-Estar</span>
           <h1 className="text-xl md:text-2xl font-display font-medium text-[#2A2420] leading-tight">
             Que bom ter você aqui.<br />Este é o seu momento de transformação
