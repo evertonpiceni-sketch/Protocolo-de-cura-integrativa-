@@ -935,11 +935,6 @@ body::before{
   background: #292D25 !important;
 }
 
-:root:not([data-layout]) #profile-setup-view[data-auth-view="welcome"] .ep-auth-nature-bg {
-  background: linear-gradient(180deg, rgba(27, 31, 23, .08), rgba(27, 31, 23, .48)),
-    url('/brand/natural-sereno/vale-amanhecer.webp') center 41% / cover no-repeat !important;
-}
-
 :root:not([data-layout]) #profile-setup-view[data-auth-view="welcome"] .ep-auth-light-vignette {
   display: none;
 }
@@ -994,15 +989,18 @@ body::before{
     padding: 3rem clamp(2rem, 10vw, 12rem) !important;
   }
 
-  :root:not([data-layout]) #profile-setup-view[data-auth-view="welcome"] .ep-auth-nature-bg {
-    background-position: center 42% !important;
-  }
 }
 
 /* Extend the welcome palette to the access forms. */
 :root:not([data-layout]) #profile-setup-view .ep-auth-nature-bg {
-  background: linear-gradient(180deg, rgba(27,31,23,.04), rgba(27,31,23,.38)),
-    url('/brand/natural-sereno/vale-amanhecer.webp') center 41% / cover no-repeat !important;
+  background: #4C4B33 !important;
+}
+:root:not([data-layout]) #profile-setup-view .ep-auth-nature-bg img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 41%;
 }
 :root:not([data-layout]) #profile-setup-view #onboarding-card.ep-auth-card {
   background: linear-gradient(155deg,#FFFBEE,#F2E5CC) !important;
