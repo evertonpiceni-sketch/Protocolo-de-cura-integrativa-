@@ -201,6 +201,12 @@ export default function ProfileSetup({ onComplete }: ProfileSetupProps) {
     }
   };
 
+  const brandSignature = (
+    <div className="ep-brand-signature-wrap w-16 h-20 mx-auto mb-5 flex items-center justify-center">
+            <img src={APPROVED_LOGO_DATA_URI} alt="Everton Piceni — Terapias Holísticas e Bem-Estar" className="ep-brand-signature w-full h-full object-contain" style={{ opacity: 0.3 }} />
+          </div>
+  );
+
   return (
     <div className="ep-auth-prestyle min-h-dvh text-[#302E2A] flex items-start md:items-center justify-center px-3 sm:px-4 md:px-8 pt-[max(0.75rem,env(safe-area-inset-top))] pb-[max(0.75rem,env(safe-area-inset-bottom))] md:py-8" id="profile-setup-view" data-auth-view={activeTab}>
       <div className="ep-auth-nature-bg fixed inset-0 pointer-events-none" aria-hidden="true">
@@ -208,14 +214,14 @@ export default function ProfileSetup({ onComplete }: ProfileSetupProps) {
       </div>
       <div className="ep-auth-light-vignette absolute inset-0 pointer-events-none" />
 
+      {activeTab === 'welcome' && brandSignature}
+
       <div className="ep-auth-card w-full max-w-xl rounded-[1.9rem] p-5 sm:p-7 md:p-8 space-y-6 relative overflow-hidden" id="onboarding-card">
         {/* Decorative corner glow */}
         <div className="absolute -top-12 -right-12 w-24 h-24 bg-[#A99B84]/10 rounded-full blur-xl pointer-events-none" />
 
         <div className="text-center space-y-2">
-          <div className="ep-brand-signature-wrap w-16 h-20 mx-auto mb-5 flex items-center justify-center">
-            <img src={APPROVED_LOGO_DATA_URI} alt="Everton Piceni — Terapias Holísticas e Bem-Estar" className="ep-brand-signature w-full h-full object-contain" style={{ opacity: 0.3 }} />
-          </div>
+          {activeTab !== 'welcome' && brandSignature}
           <span className="text-xs font-sans tracking-widest text-[#817460] uppercase font-semibold">Terapias Holísticas e Bem-Estar</span>
           <h1 className="text-xl md:text-2xl font-display font-medium text-[#2A2420] leading-tight">
             Que bom ter você aqui.<br />Este é o seu momento de transformação

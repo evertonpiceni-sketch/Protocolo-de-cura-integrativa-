@@ -1022,3 +1022,37 @@ body::before{
   border-color: #AD8547 !important;
   color: #342616 !important;
 }
+
+:root:not([data-layout]) #profile-setup-view[data-auth-view="welcome"] {
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: clamp(1.25rem, 5svh, 4rem) 1rem clamp(2rem, 8svh, 6rem) !important;
+}
+:root:not([data-layout]) #profile-setup-view[data-auth-view="welcome"] .ep-auth-nature-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 23%, rgba(16,24,15,.34) 43%, rgba(16,24,15,.9) 80%);
+}
+:root:not([data-layout]) #profile-setup-view[data-auth-view="welcome"] > .ep-brand-signature-wrap {
+  width: clamp(6rem, 28vw, 9rem);
+  height: auto;
+  margin: 0;
+}
+:root:not([data-layout]) #profile-setup-view[data-auth-view="welcome"] > .ep-brand-signature-wrap img {
+  opacity: 1 !important;
+  border-radius: 50%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: center 25%;
+}
+:root:not([data-layout]) #profile-setup-view[data-auth-view="welcome"] #onboarding-card {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  overflow: visible;
+}
+:root:not([data-layout]) #profile-setup-view[data-auth-view="welcome"] #onboarding-card :is(h1,p,span):not(button span) {
+  color: #FFF7E6 !important;
+}
