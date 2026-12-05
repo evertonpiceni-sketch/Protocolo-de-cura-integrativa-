@@ -1035,12 +1035,12 @@ body::before{
   inset: 0;
   background: linear-gradient(180deg, transparent 23%, rgba(16,24,15,.34) 43%, rgba(16,24,15,.9) 80%);
 }
-:root:not([data-layout]) #profile-setup-view[data-auth-view="welcome"] > .ep-brand-signature-wrap {
+:root:not([data-layout]) #profile-setup-view[data-auth-view="welcome"] > .ep-auth-brand-header .ep-brand-signature-wrap {
   width: clamp(6rem, 28vw, 9rem);
   height: auto;
   margin: 0;
 }
-:root:not([data-layout]) #profile-setup-view[data-auth-view="welcome"] > .ep-brand-signature-wrap img {
+:root:not([data-layout]) #profile-setup-view[data-auth-view="welcome"] > .ep-auth-brand-header .ep-brand-signature-wrap img {
   opacity: 1 !important;
   border-radius: 50%;
   aspect-ratio: 1;
@@ -1055,4 +1055,12 @@ body::before{
 }
 :root:not([data-layout]) #profile-setup-view[data-auth-view="welcome"] #onboarding-card :is(h1,p,span):not(button span) {
   color: #FFF7E6 !important;
+}
+
+
+:root:not([data-layout]) #profile-setup-view[data-auth-view="welcome"] > .ep-auth-brand-header {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-self: start;
 }

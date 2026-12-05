@@ -214,7 +214,9 @@ export default function ProfileSetup({ onComplete }: ProfileSetupProps) {
       </div>
       <div className="ep-auth-light-vignette absolute inset-0 pointer-events-none" />
 
-      {activeTab === 'welcome' && brandSignature}
+      {activeTab === 'welcome' && (
+        <header className="ep-auth-brand-header">{brandSignature}</header>
+      )}
 
       <div className="ep-auth-card w-full max-w-xl rounded-[1.9rem] p-5 sm:p-7 md:p-8 space-y-6 relative overflow-hidden" id="onboarding-card">
         {/* Decorative corner glow */}
