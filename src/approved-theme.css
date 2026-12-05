@@ -956,7 +956,7 @@ body::before{
 :root:not([data-layout]) #profile-setup-view[data-auth-view="welcome"] #auth-tabs {
   gap: .6rem;
   padding: 0;
-  border: 0;
+  border: 0 !important;
   background: transparent !important;
   box-shadow: none !important;
 }
@@ -1042,10 +1042,10 @@ body::before{
 }
 :root:not([data-layout]) #profile-setup-view[data-auth-view="welcome"] > .ep-auth-brand-header .ep-brand-signature-wrap img {
   opacity: 1 !important;
-  border-radius: 50%;
-  aspect-ratio: 1;
-  object-fit: cover;
-  object-position: center 25%;
+  height: auto;
+  border-radius: 0;
+  object-fit: contain;
+  mix-blend-mode: multiply;
 }
 :root:not([data-layout]) #profile-setup-view[data-auth-view="welcome"] #onboarding-card {
   background: transparent !important;
