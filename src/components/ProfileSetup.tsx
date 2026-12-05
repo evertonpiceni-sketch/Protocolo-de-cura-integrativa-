@@ -2,7 +2,6 @@ import { ACCESS_SUPPORT_URL } from '../lib/accessRecoveryPatch';
 import React, { useState } from 'react';
 import { User, Sparkles, Shield, Heart, Lock, Mail, Calendar as CalendarIcon, LogIn, UserPlus, KeyRound, CheckCircle2, ArrowLeft, Clock, MapPin, Tag, Phone, Volume2, Loader2 } from 'lucide-react';
 import { UserAccount } from '../types';
-import { APPROVED_LOGO_DATA_URI } from './ApprovedBrand';
 import { normalizeBrazilianNationalPhone } from '../utils/phone';
 import { getLocalDateString } from '../utils/date';
 
@@ -203,7 +202,7 @@ export default function ProfileSetup({ onComplete }: ProfileSetupProps) {
 
   const brandSignature = (
     <div className="ep-brand-signature-wrap w-16 h-20 mx-auto mb-5 flex items-center justify-center">
-            <img src={APPROVED_LOGO_DATA_URI} alt="Everton Piceni — Terapias Holísticas e Bem-Estar" className="ep-brand-signature w-full h-full object-contain" style={{ opacity: 0.3 }} />
+            <img src="/brand/logo-acesso-transparente.webp" alt="Everton Piceni — Terapias Holísticas e Bem-Estar" className="ep-brand-signature w-full h-full object-contain" style={{ opacity: 0.3 }} />
           </div>
   );
 
